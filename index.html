@@ -375,6 +375,17 @@ footer .sign{font-family:var(--hand);font-size:clamp(60px,9vw,130px);color:var(-
   .poem .lace{transform:scale(.6)}
   .polaroid{margin:0 auto}
   footer .sign-box{position:static;align-items:flex-start;margin:20px 0 0 clamp(16px,6vw,96px)}
+  /* telefon: çakışmaları gider */
+  .sig{transition:opacity .35s,transform .35s}
+  .sig.away{opacity:0;pointer-events:none}
+  .ls{box-shadow:none;gap:4vh;padding:9vh 20px 10vh}
+  .ls .num{position:static;order:-1;font-size:96px;line-height:.8;margin-bottom:-2vh}
+  .ls .count{position:static;margin-top:1vh}
+  .ls .fig{justify-self:center}
+  .stanza .num{position:static;display:block;font-size:2.6em;line-height:.9;margin:0 0 4px}
+  .lineup .lace{transform:scale(.45);opacity:.35}
+  .lineup .script{padding:0 16px}
+  footer .row{flex-direction:column;gap:10px;padding:0 clamp(16px,6vw,96px)!important}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -731,7 +742,8 @@ document.querySelectorAll('[data-looks]').forEach(stack => {
     stack.appendChild(d);
   });
 });
-const lsIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), {threshold: .45});
+const lsIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), {rootMargin: '-35% 0px -35% 0px'});
+const sigEl = $('.sig'); addEventListener('scroll', () => sigEl.classList.toggle('away', innerWidth <= 860 && scrollY > innerHeight * .5), {passive:true});
 document.querySelectorAll('.ls').forEach(el => lsIO.observe(el));
 
 /* ---------- koleksiyon seçici ---------- */
